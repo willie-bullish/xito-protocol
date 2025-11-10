@@ -1,0 +1,53 @@
+{
+  "name": "usera.xito",
+  "symbol": ".XITO ID",
+  "description": "Official XITO PROTOCOL ID collection. Each NFT represents a unique .xito identity on the Solana blockchain.",
+  "image": "https://arweave.net/572VW96Tc6PReoQyznDhCDU9MGKUjhbCk9EPBQHaBoEf",
+  "external_url": "https://xito.fun",
+  "attributes": [
+    {
+      "trait_type": "Username",
+      "value": "usera"
+    },
+    {
+      "trait_type": "Domain",
+      "value": ".xito"
+    },
+    {
+      "trait_type": "Status",
+      "value": "XITOFIED"
+    },
+    {
+      "trait_type": "Blockchain",
+      "value": "Solana"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "XITO PROTOCOL ID"
+    },
+    {
+      "trait_type": "Mint Date",
+      "value": "2025-08-20"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "type": "image/svg+xml",
+        "uri": "https://arweave.net/572VW96Tc6PReoQyznDhCDU9MGKUjhbCk9EPBQHaBoEf"
+      }
+    ],
+    "category": "image",
+    "creators": [
+      {
+        "address": "AKZVXHwdkcuVC7grjrmiiMLV2bmJ7dY7TnHwf1Q41UvT",
+        "share": 100,
+        "verified": true
+      }
+    ]
+  },
+  "collection": {
+    "name": "XITO PROTOCOL ID",
+    "family": "XITO Protocol"
+  }
+}

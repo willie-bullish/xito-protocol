@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+        "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #000000;
+    background: #000;
+    position: relative;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* Pure black background without shining effect */
+
+/* Subtle shine animation */
+@keyframes shine {
+    0% {
+        background-position: -100% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.App {
+    position: relative;
+    z-index: 3;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
+
+
+
+@layer base {
+  :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 96.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 45.1%;
+        --accent: 0 0% 96.1%;
+        --accent-foreground: 0 0% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 89.8%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+    }
+  .dark {
+        --background: 0 0% 0%; /* Pure black background */
+        --foreground: 0 0% 98%;
+        --card: 0 0% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 0 0% 9%;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 14.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14.9%;
+        --input: 0 0% 14.9%;
+        --ring: 0 0% 83.1%;
+        --chart-1: 220 70% 50%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 30 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+    }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  body {
+    @apply bg-background text-foreground;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    position: relative;
+    overflow-x: hidden;
+    }
+  
+  /* Black shining effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(40, 40, 40, 0.3) 0%, rgba(0, 0, 0, 0) 50%, rgba(40, 40, 40, 0.3) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  /* Make sure content is above the effects */
+  .App {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+/* XITO Logo Wave Animations */
+@keyframes wave-1 {
+  0%, 100% { transform: translateY(0px); }
+  20% { transform: translateY(-8px); }
+  40% { transform: translateY(0px); }
+}
+@keyframes wave-2 {
+  0%, 100% { transform: translateY(0px); }
+  20% { transform: translateY(-8px); }
+  40% { transform: translateY(0px); }
+}
+@keyframes wave-3 {
+  0%, 100% { transform: translateY(0px); }
+  20% { transform: translateY(-8px); }
+  40% { transform: translateY(0px); }
+}
+@keyframes wave-4 {
+  0%, 100% { transform: translateY(0px); }
+  20% { transform: translateY(-8px); }
+  40% { transform: translateY(0px); }
+}
+@keyframes wave-5 {
+  0%, 100% { transform: translateY(0px); }
+  20% { transform: translateY(-8px); }
+  40% { transform: translateY(0px); }
+}
+
+.animate-wave-1 { animation: wave-1 2s ease-in-out infinite; }
+.animate-wave-2 { animation: wave-2 2s ease-in-out infinite 0.2s; }
+.animate-wave-3 { animation: wave-3 2s ease-in-out infinite 0.4s; }
+.animate-wave-4 { animation: wave-4 2s ease-in-out infinite 0.6s; }
+.animate-wave-5 { animation: wave-5 2s ease-in-out infinite 0.8s; }
+
+/* Shooting Stars Animation */
+@keyframes shooting-star-1 {
+  0% { transform: translateX(-100px) translateY(0px) rotate(45deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 100px)) rotate(45deg); opacity: 0; }
+}
+
+@keyframes shooting-star-2 {
+  0% { transform: translateX(-100px) translateY(100px) rotate(30deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 100px)) translateY(calc(100vh - 100px)) rotate(30deg); opacity: 0; }
+}
+
+@keyframes shooting-star-3 {
+  0% { transform: translateX(-100px) translateY(200px) rotate(60deg); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 200px)) rotate(60deg); opacity: 0; }
+}
+
+/* Gold Dust Animation */
+@keyframes gold-dust-1 {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes gold-dust-2 {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-150px) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes gold-dust-3 {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-120px) rotate(-360deg) scale(1.5); opacity: 0; }
+}
+
+.animate-shooting-star-1 { animation: shooting-star-1 8s linear infinite; }
+.animate-shooting-star-2 { animation: shooting-star-2 12s linear infinite 2s; }
+.animate-shooting-star-3 { animation: shooting-star-3 10s linear infinite 4s; }
+
+.animate-gold-dust-1 { animation: gold-dust-1 6s ease-out infinite; }
+.animate-gold-dust-2 { animation: gold-dust-2 8s ease-out infinite 1s; }
+.animate-gold-dust-3 { animation: gold-dust-3 7s ease-out infinite 2s; }

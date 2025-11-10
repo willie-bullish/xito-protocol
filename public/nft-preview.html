@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.xito ID NFT Preview</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .nft-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .nft-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .nft-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .nft-info h3 {
+            color: #333;
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+        
+        .nft-info p {
+            color: #666;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #00c851, #007e33);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .demo-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .demo-form input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        
+        .demo-form button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .demo-form button:hover {
+            transform: scale(1.05);
+        }
+        
+        .features {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .features h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            text-align: left;
+            color: #666;
+        }
+        
+        .feature-list li {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 .xito ID NFT Preview</h1>
+        
+        <div class="demo-form">
+            <h3>Preview Your NFT</h3>
+            <input type="text" id="username" placeholder="Enter your username" value="demo">
+            <button onclick="previewNFT()">Generate Preview</button>
+        </div>
+        
+        <div class="nft-grid" id="nftGrid">
+            <!-- NFT cards will be generated here -->
+        </div>
+        
+        <div class="features">
+            <h2>✨ NFT Features</h2>
+            <ul class="feature-list">
+                <li><strong>Custom Design:</strong> Each NFT has a unique background with your username</li>
+                <li><strong>Rich Metadata:</strong> Includes username, mint date, and collection info</li>
+                <li><strong>Wallet Integration:</strong> Shows beautifully in all Solana wallets</li>
+                <li><strong>Marketplace Ready:</strong> Compatible with Solana NFT marketplaces</li>
+                <li><strong>Transferable:</strong> Users can trade or gift their .xito ID</li>
+                <li><strong>Verification:</strong> Proves you're XITOFIED in the ecosystem</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Sample usernames for demo
+        const sampleUsernames = ['alice', 'bob', 'crypto', 'web3', 'solana'];
+        
+        // Generate initial NFT previews
+        function generateInitialPreviews() {
+            const grid = document.getElementById('nftGrid');
+            grid.innerHTML = '';
+            
+            sampleUsernames.forEach(username => {
+                grid.appendChild(createNFTCard(username));
+            });
+        }
+        
+        // Create NFT card
+        function createNFTCard(username) {
+            const card = document.createElement('div');
+            card.className = 'nft-card';
+            
+            card.innerHTML = `
+                <div class="nft-image">
+                    ${username}.xito
+                </div>
+                <div class="nft-info">
+                    <h3>${username}.xito</h3>
+                    <p><strong>Symbol:</strong> XITOID</p>
+                    <p><strong>Collection:</strong> .xito ID Collection</p>
+                    <p><strong>Blockchain:</strong> Solana</p>
+                    <div class="status-badge">XITOFIED</div>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        // Preview custom NFT
+        function previewNFT() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                alert('Please enter a username');
+                return;
+            }
+            
+            const grid = document.getElementById('nftGrid');
+            grid.innerHTML = '';
+            grid.appendChild(createNFTCard(username));
+        }
+        
+        // Initialize page
+        generateInitialPreviews();
+    </script>
+</body>
+</html>

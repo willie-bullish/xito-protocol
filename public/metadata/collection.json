@@ -1,0 +1,41 @@
+{
+  "name": ".xito ID Collection",
+  "symbol": "XITOID",
+  "description": "Unique .xito ID identity NFTs on XITO PROTOCOL blockchain",
+  "image": "https://xito.fun/images/xito-collection-banner.svg",
+  "external_url": "https://xito.fun",
+  "seller_fee_basis_points": 2000,
+  "properties": {
+    "files": [
+      {
+        "type": "image/svg+xml",
+        "uri": "https://xito.fun/images/xito-collection-banner.svg"
+      }
+    ],
+    "category": "image",
+    "creators": [
+      {
+        "address": "a9Pg88myd3JYwrc8CSrTerrBrn7sVt4UXFG9qQcxito",
+        "share": 100
+      }
+    ]
+  },
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Digital Identity"
+    },
+    {
+      "trait_type": "Blockchain",
+      "value": "Solana"
+    },
+    {
+      "trait_type": "Protocol",
+      "value": "XITO"
+    },
+    {
+      "trait_type": "Type",
+      "value": "Username NFT"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Telegram - XITO Protocol</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+                "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+                "Helvetica Neue", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #000000;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            position: relative;
+            overflow-x: hidden;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Black shining effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(40, 40, 40, 0.3) 0%, rgba(0, 0, 0, 0) 50%, rgba(40, 40, 40, 0.3) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .telegram-widget {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px;
+        }
+
+        .loading {
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .loading::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid #a855f7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Connect Telegram Account</h1>
+        <p class="description">
+            Click the button below to connect your Telegram account to your $XITO Protocol profile.
+        </p>
+        
+        <div class="telegram-widget" id="telegram-widget-container">
+            <div class="loading">Loading Telegram Login Widget...</div>
+        </div>
+        
+        <p class="description">
+            After connecting, this window will close automatically and your account will be updated.
+        </p>
+    </div>
+
+    <script>
+        console.log('🔥 Telegram auth page loaded');
+        
+        // Get state from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const state = urlParams.get('state');
+        console.log('State parameter:', state);
+        
+        // Build the callback URL with state - point to backend API
+        const apiBaseUrl = window.location.origin.replace('xito.fun', 'api.xito.fun');
+        const callbackUrl = state ? 
+            `${apiBaseUrl}/api/telegram/callback?state=${state}` :
+            `${apiBaseUrl}/api/telegram/callback`;
+        
+        console.log('🎯 Callback URL:', callbackUrl);
+        
+        // Load Telegram widget dynamically
+        function loadTelegramWidget() {
+            const container = document.getElementById('telegram-widget-container');
+            
+            // Clear loading message
+            container.innerHTML = '';
+            
+            // Create the script element for Telegram Login Widget
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://telegram.org/js/telegram-widget.js?22';
+            
+            // Configure the widget with your bot username (not ID)
+            script.setAttribute('data-telegram-login', 'xito_protocol_bot'); // Replace with your bot username
+            script.setAttribute('data-size', 'large');
+            script.setAttribute('data-auth-url', callbackUrl);
+            script.setAttribute('data-request-access', 'write');
+            script.setAttribute('data-lang', 'en');
+            
+            console.log('📦 Loading Telegram widget with auth URL:', callbackUrl);
+            console.log('🤖 Bot username: xito_protocol_bot');
+            
+            // Add error handling for script loading
+            script.onerror = function() {
+                console.error('❌ Failed to load Telegram widget script');
+                container.innerHTML = '<div style="color: #f44336;">Failed to load Telegram Login Widget. Please try again.</div>';
+            };
+            
+            script.onload = function() {
+                console.log('✅ Telegram widget script loaded successfully');
+            };
+            
+            // Append the script to the container
+            container.appendChild(script);
+        }
+        
+        // Load the widget when page is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadTelegramWidget);
+        } else {
+            loadTelegramWidget();
+        }
+        
+        // Check if state parameter exists
+        if (!state) {
+            console.error('❌ No state parameter found');
+            document.querySelector('.description').innerHTML = 
+                '<span style="color: #f44336;">Error: Missing authentication state. Please try again.</span>';
+        }
+        
+        // Debug info
+        console.log('🔍 Debug Info:');
+        console.log('- Current URL:', window.location.href);
+        console.log('- State:', state);
+        console.log('- Expected callback:', callbackUrl);
+    </script>
+</body>
+</html>

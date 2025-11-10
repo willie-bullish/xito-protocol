@@ -1,0 +1,49 @@
+{
+  "name": "sarah.xito",
+  "symbol": ".XITO ID",
+  "description": "Official XITO PROTOCOL ID collection. Each NFT represents a unique .xito identity on the Solana blockchain.",
+  "image": "https://xito.fun/images/users/sarah-xito-id.svg",
+  "external_url": "https://xito.fun",
+  "attributes": [
+    {
+      "trait_type": "Username",
+      "value": "sarah"
+    },
+    {
+      "trait_type": "Domain",
+      "value": ".xito"
+    },
+    {
+      "trait_type": "Status",
+      "value": "XITOFIED"
+    },
+    {
+      "trait_type": "Blockchain",
+      "value": "Solana"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "XITO PROTOCOL ID"
+    },
+    {
+      "trait_type": "Mint Date",
+      "value": "2025-08-14"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "type": "image/png",
+        "uri": "https://xito.fun/images/users/sarah-xito-id.svg"
+      }
+    ],
+    "category": "image",
+    "creators": [
+      {
+        "address": "a9Pg88myd3JYwrc8CSrTerrBrn7sVt4UXFG9qQcxito",
+        "share": 100,
+        "verified": true
+      }
+    ]
+  }
+}

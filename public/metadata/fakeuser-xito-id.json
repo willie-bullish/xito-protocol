@@ -1,0 +1,56 @@
+{
+  "name": "fakeuser.xito",
+  "symbol": "XITO ID",
+  "description": "Official XITO PROTOCOL ID. This NFT represents a unique identity on XITO PROTOCOL.",
+  "utilities": [
+    {
+      "reward": "10,000 $XITO",
+      "access-granted": "TRUE",
+      "access-granted-to": "XITO PROTOCOL 'PREMIUM'",
+      "eligible": "TRUE",
+      "eligible-for": "$XITO AIRDROP"
+    }
+  ],
+  "image": "https://xito.fun/storage/images/fakeuser_1755796000991_4bc2856e05a0ad9f.png",
+  "perks": [
+    {
+      "eligible": "TRUE",
+      "granted-perks": [
+        "XITO WALLET PRO",
+        "EARLY ACCESS TO UNIQUE FEATURES",
+        "PLATFORM REVENUE DISTRIBUTION",
+        "MONTHLY $XITO AIRDROPS"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "trait_type": "Username",
+      "value": "fakeuser"
+    },
+    {
+      "trait_type": "Domain",
+      "value": ".xito"
+    },
+    {
+      "trait_type": "Status",
+      "value": "XITOFIED"
+    },
+    {
+      "trait_type": "Premium Access",
+      "value": "GRANTED"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "XITO PROTOCOL ID"
+    },
+    {
+      "trait_type": "Mint Date",
+      "value": "2025-08-21"
+    }
+  ],
+  "collection": {
+    "name": "XITO PROTOCOL ID",
+    "family": "XITO Protocol"
+  }
+}
